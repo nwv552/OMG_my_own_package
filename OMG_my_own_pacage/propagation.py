@@ -1,0 +1,18 @@
+#def propagate(Sampels : int, function :str, Normal= : list in list, Poisson : int, constant : int, empirical : ?? ) -> list:
+
+def propagate(Sampels : int, Input : list[list], function : Callable) -> list:
+    for outer_list in Input:
+        for inner_list in outer_list:
+            Normal_list = []
+            Poisson_list = []
+            costant_list = []
+            empirical_list = []
+            if inner_list =="normal":
+                Normal_list.append([outer_list[1],outer_list[2]])
+
+            if inner_list == "poisson":
+                Poisson_list.append(outer_list[1])
+
+            if inner_list == "constant":
+                
+
