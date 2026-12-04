@@ -23,8 +23,8 @@
 def propagate(Sampels : int, Input : list[list], function : Callable, Parameters : list, Seed : int) -> list:
     rng = np.random.default_rng(Seed)
 
-   for outer_list in Input:
-        for inner_list in outer_list:
+#    for outer_list in Input:
+#         for inner_list in outer_list:
 
     def distribute(Input_list : list, N_sampels : int) -> list:
         Distribution_list = []
@@ -58,8 +58,8 @@ def propagate(Sampels : int, Input : list[list], function : Callable, Parameters
 
         return Distribution_list
 
-
-    
+    for i in range(len(Parameters)):
+       Parameters[i] = distribute(Input[i], Sampels)
   
     
     f_values = []
