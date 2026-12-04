@@ -1,82 +1,23 @@
 import numpy as np
-from typing import Callable
-#def propagate(Sampels : int, function :str, Normal= : list in list, Poisson : int, constant : int, empirical : ?? ) -> list:
+from collections.abc import Callable
 
-
-
-# def distribute(Input_list : list, N_sampels : int) -> list:
-#         Distribution_list = []
-#         Normal_list = []
-#         Poisson_list = []
-#         costant_list = []
-#         empirical_list = []
-#         if Input_list[0] =="normal":
-#             Normal_list.append(Input_list[1],Input_list[2])
-#             Distribution_list = rng.normal(loc = Normal_list[0], scale = Normal_list[1], size = N_sampels)
-#             Distribution_list = Distribution_list.tolist()
-
-#         if Input_list[0] == "poisson":
-#             Poisson_list.append(Input_list[1])
-#             Distribution_list = rng.poisson(lam = Poisson_list[0], size = N_sampels)
-#             Distribution_list = Distribution_list.tolist()
-
-#         if Input_list[0] == "constant":
-#             costant_list.append(Input_list[1])
-#             temporary_array = np.ones(N_sampels) * costant_list[0]
-#             Distribution_list = temporary_array.tolist
-
-#             # for i in range(N_sampels):
-#             #     Distribution_list.append(temporary_array[i])
-
-#         if Input_list[0] == "empirical":
-#             empirical_list.append(Input_list[1:])
-#             Distribution_list = rng.choice(empirical_list, size = N_sampels)
-#             Distribution_list = Distribution_list.tolist()
-
-#         return Distribution_list
-
-#     for i in range(len(Parameters)):
-#        Parameters[i] = distribute(Input[i], Sampels)
-  
-    
-#     f_values = []
-#     for par in zip(*Parameters):
-#         y = function(*par)
-#         f_values.append(y)
-#     return f_values
-
-
-
-# def 
-#     for outer_list in Input:
-#         for inner_list in outer_list:
-#             Normal_list = []
-#             Poisson_list = []
-#             costant_list = []
-#             empirical_list = []
-#             if inner_list =="normal":
-#                 Normal_list.append([outer_list[1],outer_list[2]])
-
-#             if inner_list == "poisson":
-#                 Poisson_list.append(outer_list[1])
-
-#             if inner_list == "constant":
-#                 costant_list.append(outer_list[1])
-
-#             if inner_list == "empirical":
-#                 empirical_list.append(for i in range(1, len(outer_list)))
-
-
-def propagate(Sampels : int, Input : list[list], function : Callable, Parameters : list, Seed : int) -> list:
+#Defining the function and its inputs
+def propagate(Sampels : int, Input : list[list], function : Callable, Parameters : list[str], Seed : int) -> list:
+    #Saves the random generate coomand with the given seed
     rng = np.random.default_rng(Seed)
+#Duckstring comming soon
+####
 
-#    for outer_list in Input:
-#         for inner_list in outer_list:
-
+#Defining a function in the function, the function is used for making the asked distribution
+#It first uses if statments to check if the distribution needs to be normal, poisson, constant or empirical
+#It when uses the values given in the list with what distribution it is, to generate the distribution
     def distribute(Input_list : list, N_sampels : int) -> list:
+        #Making empty list for the Distribution
         Distribution_list = []
         if Input_list[0] =="normal":
+            #Generate the normal distribution
             Distribution_list = rng.normal(loc = Input_list[1], scale = Input_list[2], size = N_sampels)
+            #Converting the numpy array to a list
             Distribution_list = Distribution_list.tolist()
 
         if Input_list[0] == "poisson":
@@ -84,25 +25,29 @@ def propagate(Sampels : int, Input : list[list], function : Callable, Parameters
             Distribution_list = Distribution_list.tolist()
 
         if Input_list[0] == "constant":
+            #Making a array full of all the constant values
             temporary_array = np.ones(N_sampels) * Input_list[1]
             Distribution_list = temporary_array.tolist()
 
-            # for i in range(N_sampels):
-            #     Distribution_list.append(temporary_array[i])
 
         if Input_list[0] == "empirical":
+            #Makes a list of all the values that can be generated
             empirical_list = Input_list[1:]
             Distribution_list = rng.choice(empirical_list, size = N_sampels)
             Distribution_list = Distribution_list.tolist()
 
         return Distribution_list
 
+#Makes a for loop that saves all the list of all the genrated values to the corosponding parameter
+#Which give a list in a list, whcih contain a list of genrated parameter, where each parameter have N genrated values, where N is determined by Sampels
     for i in range(len(Parameters)):
        Parameters[i] = distribute(Input[i], Sampels)
   
-    
+  #Makes an empty list for the N sampels of generated values for the function given 
     f_values = []
+    #zip is used for going through all the parameter values that are the same index after they are inserted in the function
+    #And then appended to to the list of f_values
     for par in zip(*Parameters):
-        y = function(*par)
-        f_values.append(y)
+        fuk_inserted_par = function(*par)
+        f_values.append(fuk_inserted_par)
     return f_values
