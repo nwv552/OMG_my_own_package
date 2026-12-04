@@ -14,5 +14,9 @@ def propagate(Sampels : int, Input : list[list], function : Callable) -> list:
                 Poisson_list.append(outer_list[1])
 
             if inner_list == "constant":
-                
+                costant_list.append(outer_list[1])
+
+            if inner_list == "empirical":
+                empirical_list.append(for i in range(1, len(outer_list)))
+            
 
