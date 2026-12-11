@@ -6,12 +6,6 @@ def propagate(Sampels : int, Input : list[list], function : Callable, Parameters
     #Saves the random generate coomand with the given seed
     rng = np.random.default_rng(Seed)
 
-'''
-Duckstring comming soon
-
-
-
-'''
 #Defining a function in the function, the function is used for making the asked distribution
 #It first uses if statments to check if the distribution needs to be normal, poisson, constant or empirical
 #It when uses the values given in the list with what distribution it is, to generate the distribution
