@@ -2,12 +2,16 @@ import numpy as np
 from collections.abc import Callable
 
 #Defining the function and its inputs
-def propagate(Sampels : int, Input : list[list], function : Callable, Parameters : list[str], Seed : int) -> list:
+def propagate(Sampels : int, Input : list[list], function : Callable, Parameters : list[str], Seed : int) -> list[float]:
     #Saves the random generate coomand with the given seed
     rng = np.random.default_rng(Seed)
-#Duckstring comming soon
-####
 
+'''
+Duckstring comming soon
+
+
+
+'''
 #Defining a function in the function, the function is used for making the asked distribution
 #It first uses if statments to check if the distribution needs to be normal, poisson, constant or empirical
 #It when uses the values given in the list with what distribution it is, to generate the distribution
@@ -31,7 +35,7 @@ def propagate(Sampels : int, Input : list[list], function : Callable, Parameters
 
 
         if Input_list[0] == "empirical":
-            #Makes a list of all the values that can be generated
+            #Makes a list of all the values that can be generated, which is from 1 to the last value in the list
             empirical_list = Input_list[1:]
             Distribution_list = rng.choice(empirical_list, size = N_sampels)
             Distribution_list = Distribution_list.tolist()
