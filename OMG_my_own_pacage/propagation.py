@@ -7,10 +7,42 @@ def propagate(Sampels : int, Input : list[list], function : Callable, Parameters
     rng = np.random.default_rng(Seed)
     
     '''
-    Duckstring comming soon
+    Description
+        The purpose of this function is to use the monto carlo method to generate random numbers for a given distribution for parameters and then progate these parameters over a given function. Which gives values for propogated values over the function.
+    
+    Args
+        Sampels (int): This parameter descirbes how many sampels of genrated values their will be generated, it needs to be a posetive integer
+    
+        Input (list[list]): This parameter is a list containing lits, each of these lists contains a str in the index 0, that refers to the distribution this list other values will be used for to generate numbers, the other values in the list is numbers. Their are 5 distributions that can be used each with different parameter needed. The distributions list setup in the list looks like this for each distribution:
+                            ["normal", mean, error] the error and mean of the values genrated
+                            ["poisson", mean] the mean of the values generated
+                            ["constant", constant ] what costant value generated
+                            ["empirical", value, value, ..., value] What random values genrated from a selection of values which is value, value, ..., value
+                            ["uniform", low, high] low is lower interval and high is the upper interval of the values genrated uniformly in the interval
+            The order of the lists in the list should be in the same order as their corsponding entrie in Parameters for the chooson propogate function.
 
+        function (Callable): This parameter is the propogate function the genrated values for each of the entries from the function are propogated over
 
-
+        Parameters (str): A list containing the names of the entries in the given function and the order the entries needed to be inserted in tge given function in. This argument is used for reminding you to make sure the list in list in the Input argument is in the right order when later inserted in the function to be propogated over.
+                            
+    Returns
+        The function returns a list of values propogated over the propogation function chossen.
+    
+    Raises
+        All arguments needed to be filled before the function works
+    
+    Example
+        A example of values inserted in the function
+        def propogate_function(a,b,c):
+            y = (a+b)*c
+            return y
+        Sampels = 10_000 
+        Input = [["normal", 10.4, 1.1], [poisson, 6], ["empirical", 4, 22, 33.5, 23.5, 11.7, 1.8, 2.7]] 
+        function = propogate_function 
+        Parameters = ["a", "b", "c"]
+        seed = 93242
+        propagate(10_000, [["normal", 10.4, 1.1], ["poisson", 6], ["empirical", 4, 22, 33.5, 23.5, 11.7, 1.8, 2.7]], propogate_function, ["a", "b", "c"], 93242)
+        The function will spitt out [346.1394058307931, 403.72431998896207, ..., 348.75319191064284]
     '''
 #Defining a function in the function, the function is used for making the asked distribution
 #It first uses if statments to check if the distribution needs to be normal, poisson, constant or empirical
