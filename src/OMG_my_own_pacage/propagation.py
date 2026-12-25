@@ -2,7 +2,7 @@ import numpy as np
 from collections.abc import Callable
 
 #Defining the function and its inputs
-def propagate(Sampels : int, Input : list, function : Callable, Seed : int, Parameters : list[str]  | None = None) -> list[float]:
+def propagate(Sampels : int, Input : list[RandomInput], function : Callable, Seed : int, Parameters : list[str]  | None = None) -> list[float]:
     '''
     Description
         The purpose of this function is to use the monto carlo method to generate random numbers for a given distribution for parameters and then progate these parameters over a given function. Which gives values for propogated values over the function.
@@ -23,7 +23,7 @@ def propagate(Sampels : int, Input : list, function : Callable, Seed : int, Para
         The function returns a list of values propogated over the propogation function chossen.
     
     Raises
-        All arguments needed to be filled before the function works
+        All the arguments but the parameter argument needed to be filled out before the function works
     
     Example
     ##########################################################################
@@ -50,7 +50,7 @@ def propagate(Sampels : int, Input : list, function : Callable, Seed : int, Para
     #Defining a function in the function, the function is used for making the asked distribution
     #It first uses if statments to check if the distribution needs to be normal, poisson, constant or empirical
     #It when uses the values given in the list with what distribution it is, to generate the distribution
-    def distribute(Input_list : list, N_sampels : int) -> list:
+    def distribute(Input_list : RandomInput, N_sampels : int) -> list:
         #Making empty list for the Distribution
         Distribution_list = []
         #Generate the distribution
