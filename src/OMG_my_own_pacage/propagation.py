@@ -1,6 +1,6 @@
 import numpy as np
 from collections.abc import Callable
-from .kinds import RandomInput
+from OMG_my_own_pacage.kinds import RandomInput
 
 #Defining the function and its inputs
 def propagate(Sampels : int, Input : list[RandomInput], function : Callable, Seed : int, Parameters : list[str]  | None = None) -> list[float]:
