@@ -45,7 +45,7 @@ def propagate(Sampels : int, Input : list[RandomInput], function : Callable, See
     #The parameter arguments is optional is just a argument, you can give, to remind yourself, that you put the Input in the right order
     #in relation to the parameters in the function you give
     if Parameters is None:
-        Parameters = np.ones(len(Input))
+        Parameters = np.ones(len(Input)).tolist()
     
     #Defining a function in the function, the function is used for making the asked distribution
     #It first uses if statments to check if the distribution needs to be normal, poisson, constant or empirical
