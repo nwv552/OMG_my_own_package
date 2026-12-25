@@ -56,7 +56,7 @@ def propagate(Sampels : int, Input : list[RandomInput], function : Callable, See
     if Parameters is None:
         Parameters = np.ones(len(Input)).tolist()
 
-    if Parameters != len(Input):
+    if len(Parameters) != len(Input):
         raise ValueError("The list of parameter symbols 'parmaters' do not match the length of the list of classes 'input'")
 
     #Defining a function in the function, the function is used for making the asked distribution
