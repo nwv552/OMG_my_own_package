@@ -1,5 +1,6 @@
 import numpy as np
 from collections.abc import Callable
+from .kinds import RandomInput
 
 #Defining the function and its inputs
 def propagate(Sampels : int, Input : list[RandomInput], function : Callable, Seed : int, Parameters : list[str]  | None = None) -> list[float]:
@@ -46,7 +47,6 @@ def propagate(Sampels : int, Input : list[RandomInput], function : Callable, See
     #in relation to the parameters in the function you give
     if Parameters is None:
         Parameters = np.ones(len(Input)).tolist()
-    
     #Defining a function in the function, the function is used for making the asked distribution
     #It first uses if statments to check if the distribution needs to be normal, poisson, constant or empirical
     #It when uses the values given in the list with what distribution it is, to generate the distribution
