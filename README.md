@@ -16,12 +16,12 @@ The core theme of the code in the classes is that, they all can return a value w
 ```python
 def sample(self, rng : np.random.Generator) -> Any:
 ```
-The basic classes needs the `RandomInput` class to be imported to work because they are specified to follow the `RandomInput` class. The basic classes that can be imported are these:
+The basic classes are specified to follow the `RandomInput` class. The basic classes that can be imported are these:
 - `Constant` for variabels that is always constant, so it returns the same value given in the atribute
 - `Empirical` for variabels that can range from the values in a list given, and returns a value from the list randomly with equal probability
 - `Model` for variabels whose distribution is defined by an output from a given callable function. The functions input and out should look like this `function(rng : np.random.Generator) -> Any`
 
-Gaussian, Poisson and Uniform distributions wich corospond to a special case of the model class. They are often used, therefor can they can also be imported as one of the standard classes:
+Gaussian, Poisson and Uniform distributions wich corospond to a special case of the model class. They are often used, therefore can they also be imported as one of the standard classes:
 - `Normal` takes in a mean and std and makes the normal distribution with `rng.mean`
 - `Poisson` takes in a mean and makes the poisson distribution with `rng.poisson`
 - `Uniform` takes in a low and high boundary for the interval and makes the uniform distribution with `rng.uniform`
@@ -49,10 +49,31 @@ The core usefullnes of the package is the propogation function called `propagate
 `propagate` works overall by using a monte carlo simulation to make random genrated numbers by the use of the rng numpy.random. It uses the inpus from the classes to know how the numbers should be genrated for each variabel. After that it inserts the varibals with same index in the function chosen to be propegated over and finds the function value from the varibals. Whitch `propagate` gives in a list as output
 
 ## Minimal Example
-Imagine we wanted to find the impulse of a moving train from it's mass and velocity. We have measured the mass of the train and modelled as a normal distribution with mean 30_000 kg and uncertainty 500 kg. The velocity of the train is measured to a approximately uniform distribution with lower boundary 27 m/s and higher boundary 28 m/s .
-
+Imagine we wanted to find the impulse of a moving train from it's mass and velocity. We have measured the mass of the train and modelled as a normal distribution with mean 30_000 kg and uncertainty 500 kg. The velocity of the train is measured to a approximately uniform distribution with lower boundary 27 m/s and higher boundary 28 m/s . We can then propogate the mean and uncertainty to a distribution of impulses with `propagate` like this:
 ```python
+import numpy as np
+import matplotlib.pyplot as plt
+
+from OMG_my_own_pacage import propagate as pro, Normal, Uniform
+
+#Defining the impuls as the function to be propogated over
+def impuls(m : float, v : float) -> float: #kg * m/s
+    p = m * v
+    return p
+
+#state the distributions for the variabels m and v in the same order as impuls() takes them as arguments
+Input = [Normal(30_000, 500), Uniform(27, 28)]
 
 
+impulses = pro(Sampels = 10_000, Input = Input, function = impuls, Seed = 44531)
 
+#Calulating the mean and std for the distribution of impulses
+mean_impuls = np.mean(impulses)
+uncertainty_impuls = np.std(impulses)
+
+#Plotting the distribution of impulses
+plt.hist(impulses, bins = 100)
+plt.xlabel("impulse [kg * m/s]")
+plt.ylabel("frequency")
+plt.show()
 ```
