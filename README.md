@@ -5,7 +5,7 @@ This package is usefull for propogating variabels over a function by variabels t
 The packages class system makes it convient to add distribution yourself to propogate over.
 
 ## Installation
-Clone this repository. Navagate to the src file and activate the wanted enviroment that the package should be intalled to and install it by
+Clone this repository to a folder on your device with the `git clone <HTTPS link>` command in the terminal. Navagate to the folder containing the .toml file and activate the wanted enviroment that the package should be intalled to and install it by:
 ```bash
 pip install -e .
 ```
