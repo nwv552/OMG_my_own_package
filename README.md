@@ -36,10 +36,10 @@ Model(exponential)
 ```
 There the Numpy distribution of $\text{Exp}(x=10) is used
 
-An other exampel of the use of model could be using a linear function with a normal distribution build in it like this:
+An other exampel of the use of model could be using a linear function with a normal distribution build in it like this, electively using the Normal class:
 ```python
 def linear(rng : np.random.Generator, a : float = 1.5, b : float = 7.1) -> float:
-    x = rng.normal(mean = 2.5, 0.3)
+    x = Normal(2.5, 0.3).sample(rng)
     y = a * x +b
     return y
 
